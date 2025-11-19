@@ -1,0 +1,395 @@
+{
+  "app": {
+    "name": "Bitscale",
+    "logo": "/bitscale-logo.png",
+    "defaultAvatarUrl": "https://i.pravatar.cc/150?img=1"
+  },
+  "user": {
+    "name": "Tim",
+    "avatarUrl": "https://i.pravatar.cc/150?img=3",
+    "welcomeMessage": "Welcome back, {name}!",
+    "subtitle": "Here's your daily scoop on Bitscale!"
+  },
+  "progress": {
+    "current": 450000,
+    "total": 5500000,
+    "boosterPlanButton": {
+      "label": "Booster Plan",
+      "color": "green-800"
+    }
+  },
+  "buttons": {
+    "findCompanies": {
+      "label": "Find Companies",
+      "icon": "BiSolidSchool",
+      "color": "green-800"
+    },
+    "findPeople": {
+      "label": "Find People",
+      "icon": "FiUser",
+      "color": "purple-800"
+    },
+    "newGrid": {
+      "label": "New Grid",
+      "icon": "plus",
+      "color": "black"
+    }
+  },
+  "sidebar": {
+    "gtmSpaces": {
+      "label": "GTM Spaces",
+      "avatars": [
+        "https://i.pravatar.cc/150?img=12",
+        "https://i.pravatar.cc/150?img=11"
+      ]
+    },
+    "navigation": {
+      "categories": [
+        {
+          "label": "Home",
+          "items": [
+            {
+              "id": "dashboard",
+              "label": "My Dashboard",
+              "icon": "MdOutlineDashboard",
+              "defaultActive": true
+            },
+            {
+              "id": "playbooks",
+              "label": "Playbooks",
+              "icon": "LuBook",
+              "showRocket": true
+            },
+            {
+              "id": "integrations",
+              "label": "Integrations",
+              "icon": "GiLinkedRings"
+            }
+          ]
+        },
+        {
+          "label": "Other",
+          "items": [
+            {
+              "id": "documentation",
+              "label": "Documentation",
+              "icon": "PiBookOpenLight"
+            },
+            {
+              "id": "settings",
+              "label": "Settings",
+              "icon": "IoSettingsOutline"
+            }
+          ]
+        }
+      ]
+    },
+    "support": {
+      "title": "Bitscale",
+      "subtitle": "Get Support at Bitscale"
+    }
+  },
+  "cards": {
+    "carousel": {
+      "title": "Latest from Bitscale",
+      "autoAdvanceInterval": 4000,
+      "minSwipeDistance": 50,
+      "items": [
+        {
+          "heading": "How to Integrate 2 Way HubSpot",
+          "description": "Prerequisites for this Integration is that you should have a HubSpot account and Copy the API key. We simple aad our API key through the integrations pa...",
+          "postedDate": "Posted today",
+          "thumbnailUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop"
+        },
+        {
+          "heading": "Getting Started with BitScale Dashboard",
+          "description": "Learn how to navigate and use the BitScale dashboard effectively. This guide covers all the essential features and tools you need to get started with your data management...",
+          "postedDate": "Posted 2 days ago",
+          "thumbnailUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop"
+        },
+        {
+          "heading": "Advanced Data Integration Techniques",
+          "description": "Discover advanced techniques for integrating multiple data sources. This tutorial will help you connect various APIs and streamline your workflow for better productivity...",
+          "postedDate": "Posted 3 days ago",
+          "thumbnailUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop"
+        },
+        {
+          "heading": "Best Practices for Data Management",
+          "description": "Explore the best practices for managing and organizing your data efficiently. Learn how to maintain data quality and ensure your information is always up-to-date and accurate...",
+          "postedDate": "Posted 5 days ago",
+          "thumbnailUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=300&fit=crop"
+        },
+        {
+          "heading": "Understanding API Connections",
+          "description": "Master the art of connecting different APIs to your BitScale workspace. This comprehensive guide covers authentication, error handling, and best practices for seamless integration...",
+          "postedDate": "Posted 1 week ago",
+          "thumbnailUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop"
+        }
+      ],
+      "colors": [
+        "#5C8BAF",
+        "#EC4899",
+        "#7FA88B",
+        "#8B7FA8",
+        "#A67C7C"
+      ],
+      "inactiveDotColor": "#A7C2D9"
+    },
+    "productDemo": {
+      "title": "Complete product demo",
+      "subtitle": "92% of users nailed BitScale after this walkthrough",
+      "progress": {
+        "value": 75,
+        "color": "green-800"
+      },
+      "checklist": [
+        {
+          "label": "Create your data list",
+          "completed": true
+        },
+        {
+          "label": "Learn about BitAgent",
+          "completed": true
+        },
+        {
+          "label": "Connect an integration",
+          "completed": true
+        },
+        {
+          "label": "Customise waterfall providers",
+          "completed": false
+        }
+      ],
+      "checklistColor": "#357FA9"
+    }
+  },
+  "grids": {
+    "tabs": [
+      {
+        "id": "myGrids",
+        "label": "My Grids",
+        "active": true
+      },
+      {
+        "id": "starred",
+        "label": "Starred",
+        "active": false
+      }
+    ],
+    "search": {
+      "placeholder": "Search grids and workbooks..."
+    },
+    "table": {
+      "columns": [
+        "Name",
+        "Edited by",
+        "Last edited",
+        "Actions"
+      ],
+      "items": [
+        {
+          "name": "Workbook - Testing design Ideas for grid and workbook",
+          "editedBy": "Sam Taylor",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "workbook",
+          "isExpanded": true,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=1"
+        },
+        {
+          "name": "LinkedIn",
+          "editedBy": "Chris Parker",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "linkedin",
+          "isExpanded": false,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=5"
+        },
+        {
+          "name": "Sales nav",
+          "editedBy": "Jone Doe",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "target",
+          "isExpanded": false,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=12"
+        },
+        {
+          "name": "find company",
+          "editedBy": "Alex Morgan",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "building",
+          "isExpanded": false,
+          "isStarred": true,
+          "avatarUrl": "https://i.pravatar.cc/150?img=9"
+        },
+        {
+          "name": "import csv",
+          "editedBy": "Drew Wilson",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "document",
+          "isExpanded": false,
+          "isStarred": true,
+          "avatarUrl": "https://i.pravatar.cc/150?img=13"
+        },
+        {
+          "name": "Find people",
+          "editedBy": "Jone Doe",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "people",
+          "isExpanded": false,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=12"
+        },
+        {
+          "name": "Google maps",
+          "editedBy": "Jone Doe",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "maps",
+          "isExpanded": false,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=12"
+        },
+        {
+          "name": "google search results",
+          "editedBy": "Jone Doe",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "search",
+          "isExpanded": false,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=12"
+        },
+        {
+          "name": "factors",
+          "editedBy": "Jone Doe",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "lightning",
+          "isExpanded": false,
+          "isStarred": false,
+          "avatarUrl": "https://i.pravatar.cc/150?img=12"
+        },
+        {
+          "name": "Hubspot List - 10 (05 Aug 25)",
+          "editedBy": "Jone Doe",
+          "lastEdited": "06 Aug, 2025",
+          "iconType": "hubspot",
+          "isExpanded": false,
+          "isStarred": true,
+          "avatarUrl": "https://i.pravatar.cc/150?img=12"
+        }
+      ]
+    }
+  },
+  "modals": {
+    "findPeople": {
+      "title": "Find People",
+      "savedSearchButton": {
+        "label": "Saved Search"
+      },
+      "filters": [
+        {
+          "id": "peopleKeyword",
+          "label": "People Keyword",
+          "icon": "TbUserSearch",
+          "placeholder": "Enter single keyword here...",
+          "type": "input"
+        },
+        {
+          "id": "jobTitle",
+          "label": "Job Title",
+          "icon": "HiOutlineBriefcase",
+          "placeholder": "E.g: Manager, Software Engineer",
+          "type": "dropdown"
+        },
+        {
+          "id": "companyWebsite",
+          "label": "Company Website",
+          "icon": "HiOutlineGlobeAlt",
+          "placeholder": "Eg: Google.com, LinkedIn.com",
+          "type": "dropdown"
+        },
+        {
+          "id": "personLocation",
+          "label": "Person Location",
+          "icon": "MdShareLocation",
+          "placeholder": "Eg: London, Great New York City",
+          "type": "dropdown"
+        },
+        {
+          "id": "companyLocation",
+          "label": "Company Location",
+          "icon": "HiOutlineLocationMarker",
+          "placeholder": "E.g: United States, UAE",
+          "type": "dropdown"
+        },
+        {
+          "id": "companyHeadcount",
+          "label": "Company Headcount",
+          "icon": "HiOutlineUsers",
+          "placeholder": "E.g: 11-50, 10000+",
+          "type": "dropdown"
+        },
+        {
+          "id": "managementLevel",
+          "label": "Management Level",
+          "icon": "HiOutlineCog",
+          "placeholder": "E.g: Owner, Founder",
+          "type": "dropdown"
+        }
+      ],
+      "actions": {
+        "saveSearch": {
+          "label": "Save Search",
+          "icon": "MdSave"
+        },
+        "previewResult": {
+          "label": "Preview Result",
+          "icon": "FiEye"
+        }
+      },
+      "results": {
+        "emptyMessage": "Found 0 companies. Click preview to view results",
+        "badge": {
+          "current": 8000,
+          "total": 50000,
+          "label": "{current}/{total}"
+        },
+        "unlockMessage": "Unlock 100,000 leads with Enterprise Plan*",
+        "tableHeaders": [
+          "NAME",
+          "TITLE",
+          "HEADLINE",
+          "LINKEDIN URL",
+          "COMPANY",
+          "COMPANY URL",
+          "COMPANY LOCATION"
+        ],
+        "emptyState": {
+          "title": "Start your Company search, preview, and import companies",
+          "description": "for enrichment by applying any filter in the left panel.",
+          "or": "OR",
+          "alternative": "Import companies from saved Search."
+        }
+      }
+    },
+    "navigation": {
+      "title": "Testing Tab",
+      "message": "This is Testing {tabName} tab",
+      "closeButton": "Close"
+    }
+  },
+  "messages": {
+    "functionalityNotAdded": "Functionality not added yet"
+  },
+  "colors": {
+    "primary": {
+      "blue": "#3B82F6",
+      "green": "#10B981"
+    },
+    "accent": {
+      "yellow": "#F59E0B",
+      "orange": "#F97316"
+    }
+  }
+}
+

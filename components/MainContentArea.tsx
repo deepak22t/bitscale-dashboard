@@ -5,6 +5,12 @@ import { TbChecklist } from 'react-icons/tb'
 import { FaArrowUp } from 'react-icons/fa6'
 import { FaLinkedin } from 'react-icons/fa'
 import { SiGooglemaps, SiGooglesearchconsole } from 'react-icons/si'
+import { 
+  getCardsConfig, 
+  getGridsConfig, 
+  getMessage,
+  config 
+} from '@/config/config'
 
 // Section 3.2: Informational Cards Components
 interface LatestFromBitscaleCardProps {
@@ -39,7 +45,7 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
   
   return (
     <div 
-      className="border border-gray-200 rounded-lg p-4 transition-colors duration-500"
+      className="rounded-lg p-4 transition-colors duration-500"
       style={{ backgroundColor: lightBgColor }}
     >
     <div className="flex items-center justify-between mb-2">
@@ -47,7 +53,7 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
         className="text-sm font-semibold transition-colors duration-500"
         style={{ color: activeColor || '#111827' }}
       >
-        Latest from Bitscale
+        {config.cards.carousel.title}
       </h3>
       {/* Carousel Dots */}
       <div className="flex items-center gap-1">
@@ -56,13 +62,7 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
           const isSecondOfPair = index === (activeDotIndex + 1) % totalDots
           
           // Different colors for each connected pair - direct mapping
-          const pairColors = [
-            '#5C8BAF', // Blue - index 0
-            '#EC4899', // Pink - index 1
-            '#7FA88B', // Green - index 2
-            '#8B7FA8', // Purple - index 3
-            '#A67C7C', // Rose - index 4
-          ]
+          const pairColors = config.cards.carousel.colors
           // Direct mapping: each index gets its corresponding color (with safety check)
           const pillColor = pairColors[activeDotIndex] || pairColors[0]
           
@@ -87,7 +87,8 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
           return (
             <div
               key={index}
-              className="h-1.5 w-1.5 rounded-full bg-[#A7C2D9] transition-all duration-300"
+              className="h-1.5 w-1.5 rounded-full transition-all duration-300"
+              style={{ backgroundColor: config.cards.carousel.inactiveDotColor }}
             ></div>
           )
         })}
@@ -113,7 +114,7 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
         {thumbnailUrl && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/20">
             <button 
-              onClick={() => alert('Functionality not added yet')}
+              onClick={() => alert(getMessage('functionalityNotAdded'))}
               className="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-black">
@@ -139,107 +140,62 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
 
 
 
-const ProductDemoCard = () => (
-  <div className="bg-blue-300/10 border border-gray-200 rounded-lg p-4">
-    <div className="flex items-center gap-2 mb-1.5">
-      <div className=" bg-black/80 rounded-full p-1">
-        <TbChecklist className="text-gray-100" size={22} />
-      </div>
-      <div className="flex flex-col">
-      <h3 className="text-sm font-semibold text-gray-900">Complete product demo</h3>
-      <p className="text-xs text-gray-600 mb-2">92% of users nailed BitScale after this walkthrough</p>
-      </div>
-      
-    </div>
-    
-    
-    
-    {/* Progress Bar */}
-    <div className="mb-2">
-      <div className="flex items-center justify-between">
-        <div className="h-1 bg-gray-300 rounded-full flex-1 mr-2">
-          <div className="h-1 bg-green-800 rounded-full" style={{ width: '75%' }}></div>
+const ProductDemoCard = () => {
+  const productDemoConfig = config.cards.productDemo
+  const checklistColor = productDemoConfig.checklistColor
+  
+  return (
+    <div className="bg-blue-300/10 rounded-lg p-4">
+      <div className="flex items-center gap-2 mb-1.5">
+        <div className=" bg-black/80 rounded-full p-1">
+          <TbChecklist className="text-gray-100" size={22} />
         </div>
-        <span className="text-xs font-medium text-gray-700">75%</span>
-      </div>
-    </div>
-    
-    {/* Checklist - Two Column Layout */}
-    <div className="grid grid-cols-2 gap-x-4 gap-y-4">
-      {/* First Column */}
-      <div className="flex items-center gap-2">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="7" fill="#357FA9" />
-          <path d="M5 8L7 10L11 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span className="text-xs text-gray-700">Create your data list</span>
-      </div>
-      <div className="flex items-center gap-2">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="7" fill="#357FA9" />
-          <path d="M5 8L7 10L11 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span className="text-xs text-gray-700">Learn about BitAgent</span>
+        <div className="flex flex-col">
+          <h3 className="text-sm font-semibold text-gray-900">{productDemoConfig.title}</h3>
+          <p className="text-xs text-gray-600 mb-2">{productDemoConfig.subtitle}</p>
+        </div>
       </div>
       
-      {/* Second Column */}
-      <div className="flex items-center gap-2">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <circle cx="8" cy="8" r="7" fill="#357FA9" />
-          <path d="M5 8L7 10L11 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span className="text-xs text-gray-700">Connect an integration</span>
+      {/* Progress Bar */}
+      <div className="mb-2">
+        <div className="flex items-center justify-between">
+          <div className="h-1 bg-gray-300 rounded-full flex-1 mr-2">
+            <div className="h-1 bg-green-800 rounded-full" style={{ width: `${productDemoConfig.progress.value}%` }}></div>
+          </div>
+          <span className="text-xs font-medium text-gray-700">{productDemoConfig.progress.value}%</span>
+        </div>
       </div>
-      <div className="flex items-center gap-2">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gray-400">
-          <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" fill="none" />
-        </svg>
-        <span className="text-xs text-gray-700">Customise waterfall providers</span>
+      
+      {/* Checklist - Two Column Layout */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-4">
+        {productDemoConfig.checklist.map((item, index) => (
+          <div key={index} className="flex items-center gap-2">
+            {item.completed ? (
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="7" fill={checklistColor} />
+                <path d="M5 8L7 10L11 6" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-gray-400">
+                <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" fill="none" />
+              </svg>
+            )}
+            <span className="text-xs text-gray-700">{item.label}</span>
+          </div>
+        ))}
       </div>
     </div>
-  </div>
-)
+  )
+}
 
 const InformationalCards = () => {
   const [currentIndex, setCurrentIndex] = React.useState(0)
   const [touchStart, setTouchStart] = React.useState<number | null>(null)
   const [touchEnd, setTouchEnd] = React.useState<number | null>(null)
 
-  const cardsData = [
-    {
-      heading: "How to Integrate 2 Way HubSpot",
-      description: "Prerequisites for this Integration is that you should have a HubSpot account and Copy the API key. We simple aad our API key through the integrations pa...",
-      postedDate: "Posted today",
-      thumbnailUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop"
-    },
-    {
-      heading: "Getting Started with BitScale Dashboard",
-      description: "Learn how to navigate and use the BitScale dashboard effectively. This guide covers all the essential features and tools you need to get started with your data management...",
-      postedDate: "Posted 2 days ago",
-      thumbnailUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop"
-    },
-    {
-      heading: "Advanced Data Integration Techniques",
-      description: "Discover advanced techniques for integrating multiple data sources. This tutorial will help you connect various APIs and streamline your workflow for better productivity...",
-      postedDate: "Posted 3 days ago",
-      thumbnailUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop"
-    },
-    {
-      heading: "Best Practices for Data Management",
-      description: "Explore the best practices for managing and organizing your data efficiently. Learn how to maintain data quality and ensure your information is always up-to-date and accurate...",
-      postedDate: "Posted 5 days ago",
-      thumbnailUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=300&fit=crop"
-    },
-    {
-      heading: "Understanding API Connections",
-      description: "Master the art of connecting different APIs to your BitScale workspace. This comprehensive guide covers authentication, error handling, and best practices for seamless integration...",
-      postedDate: "Posted 1 week ago",
-      thumbnailUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop"
-    }
-  ]
-
+  const cardsData = config.cards.carousel.items
   const totalCards = cardsData.length
-  const minSwipeDistance = 50
+  const minSwipeDistance = config.cards.carousel.minSwipeDistance
 
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null)
@@ -266,11 +222,11 @@ const InformationalCards = () => {
     }
   }
 
-  // Auto-advance carousel every 4 seconds
+  // Auto-advance carousel
   React.useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % totalCards)
-    }, 4000)
+    }, config.cards.carousel.autoAdvanceInterval)
 
     return () => clearInterval(interval)
   }, [totalCards])
@@ -278,20 +234,14 @@ const InformationalCards = () => {
   const currentCard = cardsData[currentIndex]
   
   // Calculate active color for the current pair - ensure unique color per index
-  const pairColors = [
-    '#5C8BAF', // Blue - index 0
-    '#EC4899', // Pink - index 1
-    '#7FA88B', // Green - index 2
-    '#8B7FA8', // Purple - index 3
-    '#A67C7C', // Rose - index 4
-  ]
+  const pairColors = config.cards.carousel.colors
   // Direct mapping: each index gets its corresponding color (with safety check)
   const activeColor = pairColors[currentIndex] || pairColors[0]
 
   return (
     <div className="px-6 mb-6">
       <div
-        className="grid grid-cols-1 md:grid-cols-2 gap-3"
+        className="grid grid-cols-1 md:grid-cols-2 gap-10"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -325,18 +275,15 @@ const GridsTabsAndSearch: React.FC<GridsTabsAndSearchProps> = ({ searchQuery, on
   <div className="flex items-center justify-between px-6">
     {/* Left Side - Tabs */}
     <div className="flex items-center gap-16 border-b border-gray-200 pr-12">
-      <button 
-        onClick={() => alert('Functionality not added yet')}
-        className="px-6 py-2 text-sm font-medium text-primary-blue border-b border-primary-blue"
-      >
-        My Grids
-      </button>
-      <button 
-        onClick={() => alert('Functionality not added yet')}
-        className=" py-2 text-sm font-medium text-gray-500 hover:text-gray-700"
-      >
-        Starred
-      </button>
+      {config.grids.tabs.map((tab) => (
+        <button 
+          key={tab.id}
+          onClick={() => alert(getMessage('functionalityNotAdded'))}
+          className={`px-6 py-2 text-sm font-medium ${tab.active ? 'text-primary-blue border-b border-primary-blue' : 'text-gray-500 hover:text-gray-700'}`}
+        >
+          {tab.label}
+        </button>
+      ))}
     </div>
     
     {/* Right Side - Search Bar and Filter Menu */}
@@ -349,9 +296,9 @@ const GridsTabsAndSearch: React.FC<GridsTabsAndSearchProps> = ({ searchQuery, on
             <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </div>
-        <input
+          <input
           type="text"
-          placeholder="Search grids and workbooks..."
+          placeholder={config.grids.search.placeholder}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
           className="w-96 pl-10 pr-3 py-2 bg-gray-200/60 rounded-lg text-sm text-gray-800 placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent"
@@ -360,7 +307,7 @@ const GridsTabsAndSearch: React.FC<GridsTabsAndSearchProps> = ({ searchQuery, on
       
       {/* Filter/Menu Button */}
       <button 
-        onClick={() => alert('Functionality not added yet')}
+        onClick={() => alert(getMessage('functionalityNotAdded'))}
         className="p-2.5 bg-gray-200/60 rounded-full hover:bg-gray-300 transition-colors"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-gray-900">
@@ -393,7 +340,7 @@ const GridRow: React.FC<GridRowProps> = ({ name, editedBy, lastEdited, icon, isS
     <td className="px-6 py-2">
       <div className="flex items-center gap-3">
         <div 
-          onClick={() => alert('Functionality not added yet')}
+          onClick={() => alert(getMessage('functionalityNotAdded'))}
           className="w-4 flex-shrink-0 cursor-pointer"
         >
           {isExpanded && (
@@ -403,7 +350,7 @@ const GridRow: React.FC<GridRowProps> = ({ name, editedBy, lastEdited, icon, isS
           )}
         </div>
         <button 
-          onClick={() => alert('Functionality not added yet')}
+          onClick={() => alert(getMessage('functionalityNotAdded'))}
           className="text-gray-400 hover:text-accent-yellow transition-colors flex-shrink-0 w-4 flex items-center justify-center"
         >
           {isStarred ? (
@@ -435,7 +382,7 @@ const GridRow: React.FC<GridRowProps> = ({ name, editedBy, lastEdited, icon, isS
     </td>
     <td className="px-6 py-2">
       <button 
-        onClick={() => alert('Functionality not added yet')}
+        onClick={() => alert(getMessage('functionalityNotAdded'))}
         className="text-gray-400 hover:text-gray-600"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -553,18 +500,32 @@ const GridsTable: React.FC<GridsTableProps> = ({ searchQuery }) => {
     </div>
   )
 
-  const allGrids = [
-    { name: "Workbook - Testing design Ideas for grid and workbook", editedBy: "Sam Taylor", lastEdited: "06 Aug, 2025", icon: <WorkbookIcon />, isExpanded: true, avatarUrl: "https://i.pravatar.cc/150?img=1" },
-    { name: "LinkedIn", editedBy: "Chris Parker", lastEdited: "06 Aug, 2025", icon: <LinkedInIcon />, avatarUrl: "https://i.pravatar.cc/150?img=5" },
-    { name: "Sales nav", editedBy: "Jone Doe", lastEdited: "06 Aug, 2025", icon: <TargetIcon />, avatarUrl: "https://i.pravatar.cc/150?img=12" },
-    { name: "find company", editedBy: "Alex Morgan", lastEdited: "06 Aug, 2025", icon: <BuildingIcon />, isStarred: true, avatarUrl: "https://i.pravatar.cc/150?img=9" },
-    { name: "import csv", editedBy: "Drew Wilson", lastEdited: "06 Aug, 2025", icon: <DocumentIcon />, isStarred: true, avatarUrl: "https://i.pravatar.cc/150?img=13" },
-    { name: "Find people", editedBy: "Jone Doe", lastEdited: "06 Aug, 2025", icon: <PeopleIcon />, avatarUrl: "https://i.pravatar.cc/150?img=12" },
-    { name: "Google maps", editedBy: "Jone Doe", lastEdited: "06 Aug, 2025", icon: <MapsIcon />, avatarUrl: "https://i.pravatar.cc/150?img=12" },
-    { name: "google search results", editedBy: "Jone Doe", lastEdited: "06 Aug, 2025", icon: <SearchIcon />, avatarUrl: "https://i.pravatar.cc/150?img=12" },
-    { name: "factors", editedBy: "Jone Doe", lastEdited: "06 Aug, 2025", icon: <LightningIcon />, avatarUrl: "https://i.pravatar.cc/150?img=12" },
-    { name: "Hubspot List - 10 (05 Aug 25)", editedBy: "Jone Doe", lastEdited: "06 Aug, 2025", icon: <HubSpotIcon />, isStarred: true, avatarUrl: "https://i.pravatar.cc/150?img=12" },
-  ]
+  // Icon mapping function
+  const getIconComponent = (iconType: string) => {
+    const iconMap: { [key: string]: React.ReactNode } = {
+      workbook: <WorkbookIcon />,
+      linkedin: <LinkedInIcon />,
+      target: <TargetIcon />,
+      building: <BuildingIcon />,
+      document: <DocumentIcon />,
+      people: <PeopleIcon />,
+      maps: <MapsIcon />,
+      search: <SearchIcon />,
+      lightning: <LightningIcon />,
+      hubspot: <HubSpotIcon />
+    }
+    return iconMap[iconType] || <WorkbookIcon />
+  }
+
+  const allGrids = config.grids.table.items.map((item) => ({
+    name: item.name,
+    editedBy: item.editedBy,
+    lastEdited: item.lastEdited,
+    icon: getIconComponent(item.iconType),
+    isExpanded: item.isExpanded || false,
+    isStarred: item.isStarred || false,
+    avatarUrl: item.avatarUrl
+  }))
 
   // Filter grids based on search query
   const grids = React.useMemo(() => {
@@ -588,20 +549,23 @@ const GridsTable: React.FC<GridsTableProps> = ({ searchQuery }) => {
         <table className="w-full">
           <thead>
             <tr className="border-b border-gray-200">
-              <th className="px-6 py-2 text-left text-[11px] font-semibold text-gray-700 uppercase tracking-wider">
-                <div className="flex items-center gap-3">
-                  <div className="w-4 flex-shrink-0"></div>
-                  <div className="w-4 flex-shrink-0"></div>
-                  <div className="w-5 flex-shrink-0"></div>
-                  <div className="flex items-center gap-2">
-                    Name
-                    <FaArrowUp className="text-gray-400" size={10} />
-                  </div>
-                </div>
-              </th>
-              <th className="px-6 py-2 text-left  text-[11px] font-semibold text-gray-700 uppercase tracking-wider">Edited by</th>
-              <th className="px-6 py-2 text-left  text-[11px] font-semibold text-gray-700 uppercase tracking-wider">Last edited</th>
-              <th className="px-6 py-2 text-left  text-[11px] font-semibold text-gray-700 uppercase tracking-wider">Actions</th>
+              {config.grids.table.columns.map((column, index) => (
+                <th key={index} className="px-6 py-2 text-left text-[11px] font-semibold text-gray-700 uppercase tracking-wider">
+                  {index === 0 ? (
+                    <div className="flex items-center gap-3">
+                      <div className="w-4 flex-shrink-0"></div>
+                      <div className="w-4 flex-shrink-0"></div>
+                      <div className="w-5 flex-shrink-0"></div>
+                      <div className="flex items-center gap-2">
+                        {column}
+                        <FaArrowUp className="text-gray-400" size={10} />
+                      </div>
+                    </div>
+                  ) : (
+                    column
+                  )}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>

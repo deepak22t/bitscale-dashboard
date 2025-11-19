@@ -6,8 +6,14 @@ import { IoSettingsOutline } from 'react-icons/io5'
 import { MdOutlineDashboard } from 'react-icons/md'
 import { LuBook, LuRocket } from 'react-icons/lu'
 import { GiLinkedRings } from 'react-icons/gi'
-import { PiBookOpenLight } from "react-icons/pi";
-import { RiExpandUpDownLine } from "react-icons/ri";
+import { PiBookOpenLight } from "react-icons/pi"
+import { RiExpandUpDownLine } from "react-icons/ri"
+import { 
+  getSidebarConfig, 
+  getModalConfig, 
+  getMessage,
+  config 
+} from '@/config/config'
 
 // Internal Icon Components - Matching Original Design
 const DashboardIcon = ({ className = "w-5 h-5", isActive = false }: { className?: string, isActive?: boolean }) => (
@@ -34,7 +40,7 @@ const SettingsIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
 const SidebarLogo = () => (
   <div className="flex items-center border-b border-gray-200 pb-3">
     <div className="px-4 pt-2">
-      <img src="/bitscale-logo.png" alt="Bitscale" className="h-9 w-auto" />
+      <img src={config.app.logo} alt={config.app.name} className="h-9 w-auto" />
     </div>
   </div>
 )
@@ -45,7 +51,7 @@ interface UserAvatarProps {
 }
 
 const UserAvatar: React.FC<UserAvatarProps> = ({ imageUrl, alt = "User avatar" }) => {
-  const defaultImageUrl = "https://i.pravatar.cc/150?img=1"
+  const defaultImageUrl = config.app.defaultAvatarUrl
   const finalImageUrl = imageUrl || defaultImageUrl
   
   return (
@@ -55,19 +61,23 @@ const UserAvatar: React.FC<UserAvatarProps> = ({ imageUrl, alt = "User avatar" }
   )
 }
 
-const GTMSpacesSelector = () => (
-  <div 
-    onClick={() => alert('Functionality not added yet')}
-    className="flex items-center gap-2 px-4 rounded-md hover:bg-gray-50 cursor-pointer transition-colors"
-  >
-    <div className="flex items-center -space-x-5">
-      <UserAvatar imageUrl="https://i.pravatar.cc/150?img=12" alt="GTM Spaces user" />
-      <UserAvatar imageUrl="https://i.pravatar.cc/150?img=11" alt="GTM Spaces user" />
+const GTMSpacesSelector = () => {
+  const gtmSpacesConfig = config.sidebar.gtmSpaces
+  return (
+    <div 
+      onClick={() => alert(getMessage('functionalityNotAdded'))}
+      className="flex items-center gap-2 px-4 rounded-md hover:bg-gray-50 cursor-pointer transition-colors"
+    >
+      <div className="flex items-center -space-x-5">
+        {gtmSpacesConfig.avatars.map((avatarUrl, index) => (
+          <UserAvatar key={index} imageUrl={avatarUrl} alt="GTM Spaces user" />
+        ))}
+      </div>
+      <span className="text-sm font-medium text-gray-700 flex-1">{gtmSpacesConfig.label}</span>
+      <RiExpandUpDownLine className="text-gray-400" size={16} />
     </div>
-    <span className="text-sm font-medium text-gray-700 flex-1">GTM Spaces</span>
-    <RiExpandUpDownLine className="text-gray-400" size={16} />
-  </div>
-)
+  )
+}
 
 const SidebarTopSection = () => (
   <div className="border-b border-gray-200">
@@ -152,6 +162,8 @@ interface ModalProps {
 }
 
 const Modal: React.FC<ModalProps> = ({ isOpen, onClose, tabName, onCloseButtonClick }) => {
+  const modalConfig = config.modals.navigation
+  
   if (!isOpen) return null
 
   return (
@@ -164,7 +176,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, tabName, onCloseButtonCl
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900">Testing Tab</h2>
+          <h2 className="text-xl font-bold text-gray-900">{modalConfig.title}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -176,14 +188,14 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, tabName, onCloseButtonCl
           </button>
         </div>
         <p className="text-gray-700 text-lg">
-          This is Testing <span className="font-semibold text-primary-blue">{tabName}</span> tab
+          {modalConfig.message.replace('{tabName}', tabName)}
         </p>
         <div className="mt-6 flex justify-end">
           <button
             onClick={onCloseButtonClick || onClose}
             className="px-4 py-2 bg-primary-blue text-white rounded-md hover:bg-blue-700 transition-colors"
           >
-            Close
+            {modalConfig.closeButton}
           </button>
         </div>
       </div>
@@ -192,7 +204,12 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, tabName, onCloseButtonCl
 }
 
 const NavigationCategories = () => {
-  const [activeTab, setActiveTab] = React.useState<string>('My Dashboard')
+  const sidebarConfig = getSidebarConfig()
+  const defaultActiveTab = sidebarConfig.navigation.categories
+    .flatMap(cat => cat.items)
+    .find(item => item.defaultActive)?.label || sidebarConfig.navigation.categories[0].items[0].label
+  
+  const [activeTab, setActiveTab] = React.useState<string>(defaultActiveTab)
   const [isModalOpen, setIsModalOpen] = React.useState(false)
   const [modalTabName, setModalTabName] = React.useState<string>('')
 
@@ -211,56 +228,30 @@ const NavigationCategories = () => {
   }
 
   const handleCloseAndNavigateToDashboard = () => {
-    setActiveTab('My Dashboard')
+    setActiveTab(defaultActiveTab)
     setIsModalOpen(false)
   }
 
   return (
     <>
       <div className="px-2 py-1">
-        <CategoryHeader label="Home" />
-        <div className="">
-          <NavigationItem 
-            icon="dashboard" 
-            label="My Dashboard" 
-            isActive={activeTab === 'My Dashboard'} 
-            showArrow={activeTab === 'My Dashboard'}
-            onClick={() => handleItemClick("My Dashboard")}
-          />
-          <NavigationItem 
-            icon="playbooks" 
-            label="Playbooks" 
-            isActive={activeTab === 'Playbooks'}
-            showArrow={activeTab === 'Playbooks'}
-            onClick={() => handleItemClick("Playbooks")}
-          />
-          <NavigationItem 
-            icon="integrations" 
-            label="Integrations" 
-            isActive={activeTab === 'Integrations'}
-            showArrow={activeTab === 'Integrations'}
-            onClick={() => handleItemClick("Integrations")}
-          />
-        </div>
-        <div className="mt-1">
-          <CategoryHeader label="Other" />
-          <div className="">
-            <NavigationItem 
-              icon="documentation" 
-              label="Documentation" 
-              isActive={activeTab === 'Documentation'}
-              showArrow={activeTab === 'Documentation'}
-              onClick={() => handleItemClick("Documentation")}
-            />
-            <NavigationItem 
-              icon="settings" 
-              label="Settings" 
-              isActive={activeTab === 'Settings'}
-              showArrow={activeTab === 'Settings'}
-              onClick={() => handleItemClick("Settings")}
-            />
+        {sidebarConfig.navigation.categories.map((category, catIndex) => (
+          <div key={catIndex}>
+            <CategoryHeader label={category.label} />
+            <div className={catIndex > 0 ? "mt-1" : ""}>
+              {category.items.map((item) => (
+                <NavigationItem 
+                  key={item.id}
+                  icon={item.id as 'dashboard' | 'playbooks' | 'integrations' | 'documentation' | 'settings'}
+                  label={item.label}
+                  isActive={activeTab === item.label}
+                  showArrow={activeTab === item.label}
+                  onClick={() => handleItemClick(item.label)}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
       </div>
       <Modal 
         isOpen={isModalOpen} 
@@ -272,22 +263,25 @@ const NavigationCategories = () => {
   )
 }
 
-const SidebarBottomSection = () => (
-  <div className="px-2 py-2 border-t border-gray-200">
-    <div 
-      onClick={() => alert('Functionality not added yet')}
-      className="flex items-start gap-2 px-2 py-2 bg-gray-200/50 rounded-md hover:bg-gray-300 cursor-pointer transition-colors"
-    >
-      {/* Text elements on the left in column */}
-      <div className="flex flex-col flex-1">
-        <h2 className="text-base font-bold  font-sans text-black">Bitscale</h2>
-        <p className="text-sm text-gray-600">Get Support at Bitscale</p>
+const SidebarBottomSection = () => {
+  const supportConfig = config.sidebar.support
+  return (
+    <div className="px-2 py-2 border-t border-gray-200">
+      <div 
+        onClick={() => alert(getMessage('functionalityNotAdded'))}
+        className="flex items-start gap-2 px-2 py-2 bg-gray-200/50 rounded-md hover:bg-gray-300 cursor-pointer transition-colors"
+      >
+        {/* Text elements on the left in column */}
+        <div className="flex flex-col flex-1">
+          <h2 className="text-base font-bold font-sans text-black">{supportConfig.title}</h2>
+          <p className="text-sm text-gray-600">{supportConfig.subtitle}</p>
+        </div>
+        {/* Arrow icon on the right */}
+        <IoIosArrowUp className="text-gray-500 mt-0.5" size={16} />
       </div>
-      {/* Arrow icon on the right */}
-      <IoIosArrowUp className="text-gray-500 mt-0.5" size={16} />
     </div>
-  </div>
-)
+  )
+}
 
 // Main Component
 const LeftSidebar: React.FC = () => {
