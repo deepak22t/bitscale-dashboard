@@ -69,7 +69,12 @@ const FindPeopleModal: React.FC<FindPeopleModalProps> = ({ isOpen, onClose }) =>
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-gray-900">{modalConfig.title}</h2>
               <button 
-                onClick={() => alert(getMessage('functionalityNotAdded'))}
+                onClick={() => {
+                  const message = getMessage('functionalityNotAdded')
+                  if (typeof window !== 'undefined') {
+                    window.alert(message)
+                  }
+                }}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors text-xs font-medium text-gray-700"
               >
                 <span>{modalConfig.savedSearchButton.label}</span>
@@ -101,7 +106,12 @@ const FindPeopleModal: React.FC<FindPeopleModalProps> = ({ isOpen, onClose }) =>
                   </div>
                 ) : (
                   <button 
-                    onClick={() => alert(getMessage('functionalityNotAdded'))}
+                    onClick={() => {
+                  const message = getMessage('functionalityNotAdded')
+                  if (typeof window !== 'undefined') {
+                    window.alert(message)
+                  }
+                }}
                     className="w-full flex items-center justify-between px-0 py-2.5 border-b border-gray-300 rounded-none hover:bg-transparent transition-colors text-left"
                   >
                     <span className="text-sm text-gray-500">{filter.placeholder}</span>
@@ -115,14 +125,24 @@ const FindPeopleModal: React.FC<FindPeopleModalProps> = ({ isOpen, onClose }) =>
           {/* Bottom Action Buttons */}
           <div className="px-4 py-4 border-gray-200 flex items-center justify-between">
             <button 
-              onClick={() => alert(getMessage('functionalityNotAdded'))}
+                    onClick={() => {
+                      const message = getMessage('functionalityNotAdded')
+                      if (typeof window !== 'undefined') {
+                        window.alert(message)
+                      }
+                    }}
               className="flex items-center justify-center gap-2 px-5 py-1.5 h-9 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors text-sm font-medium text-gray-700 whitespace-nowrap"
             >
               <MdSave size={16} />
               <span>{modalConfig.actions.saveSearch.label}</span>
             </button>
             <button 
-              onClick={() => alert(getMessage('functionalityNotAdded'))}
+                    onClick={() => {
+                      const message = getMessage('functionalityNotAdded')
+                      if (typeof window !== 'undefined') {
+                        window.alert(message)
+                      }
+                    }}
               className="flex items-center justify-center gap-2 px-5 py-1.5 h-9 bg-black hover:bg-black/90 text-white rounded-md transition-colors text-sm font-medium whitespace-nowrap"
             >
               <FiEye size={16} />

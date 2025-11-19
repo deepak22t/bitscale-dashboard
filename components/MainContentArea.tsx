@@ -114,7 +114,12 @@ const LatestFromBitscaleCard: React.FC<LatestFromBitscaleCardProps> = ({
         {thumbnailUrl && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/20">
             <button 
-              onClick={() => alert(getMessage('functionalityNotAdded'))}
+              onClick={() => {
+                const message = getMessage('functionalityNotAdded')
+                if (typeof window !== 'undefined') {
+                  window.alert(message)
+                }
+              }}
               className="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-black">
@@ -275,15 +280,23 @@ const GridsTabsAndSearch: React.FC<GridsTabsAndSearchProps> = ({ searchQuery, on
   <div className="flex items-center justify-between px-6">
     {/* Left Side - Tabs */}
     <div className="flex items-center gap-16 border-b border-gray-200 pr-12">
-      {config.grids.tabs.map((tab) => (
-        <button 
-          key={tab.id}
-          onClick={() => alert(getMessage('functionalityNotAdded'))}
-          className={`px-6 py-2 text-sm font-medium ${tab.active ? 'text-primary-blue border-b border-primary-blue' : 'text-gray-500 hover:text-gray-700'}`}
-        >
-          {tab.label}
-        </button>
-      ))}
+      {config.grids.tabs.map((tab) => {
+        const handleTabClick = () => {
+          const message = getMessage('functionalityNotAdded')
+          if (typeof window !== 'undefined') {
+            window.alert(message)
+          }
+        }
+        return (
+          <button 
+            key={tab.id}
+            onClick={handleTabClick}
+            className={`px-6 py-2 text-sm font-medium ${tab.active ? 'text-primary-blue border-b border-primary-blue' : 'text-gray-500 hover:text-gray-700'}`}
+          >
+            {tab.label}
+          </button>
+        )
+      })}
     </div>
     
     {/* Right Side - Search Bar and Filter Menu */}
@@ -307,7 +320,12 @@ const GridsTabsAndSearch: React.FC<GridsTabsAndSearchProps> = ({ searchQuery, on
       
       {/* Filter/Menu Button */}
       <button 
-        onClick={() => alert(getMessage('functionalityNotAdded'))}
+        onClick={() => {
+          const message = getMessage('functionalityNotAdded')
+          if (typeof window !== 'undefined') {
+            window.alert(message)
+          }
+        }}
         className="p-2.5 bg-gray-200/60 rounded-full hover:bg-gray-300 transition-colors"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-gray-900">
@@ -340,7 +358,12 @@ const GridRow: React.FC<GridRowProps> = ({ name, editedBy, lastEdited, icon, isS
     <td className="px-6 py-2">
       <div className="flex items-center gap-3">
         <div 
-          onClick={() => alert(getMessage('functionalityNotAdded'))}
+          onClick={() => {
+          const message = getMessage('functionalityNotAdded')
+          if (typeof window !== 'undefined') {
+            window.alert(message)
+          }
+        }}
           className="w-4 flex-shrink-0 cursor-pointer"
         >
           {isExpanded && (
@@ -350,7 +373,12 @@ const GridRow: React.FC<GridRowProps> = ({ name, editedBy, lastEdited, icon, isS
           )}
         </div>
         <button 
-          onClick={() => alert(getMessage('functionalityNotAdded'))}
+          onClick={() => {
+          const message = getMessage('functionalityNotAdded')
+          if (typeof window !== 'undefined') {
+            window.alert(message)
+          }
+        }}
           className="text-gray-400 hover:text-accent-yellow transition-colors flex-shrink-0 w-4 flex items-center justify-center"
         >
           {isStarred ? (
@@ -382,7 +410,12 @@ const GridRow: React.FC<GridRowProps> = ({ name, editedBy, lastEdited, icon, isS
     </td>
     <td className="px-6 py-2">
       <button 
-        onClick={() => alert(getMessage('functionalityNotAdded'))}
+        onClick={() => {
+          const message = getMessage('functionalityNotAdded')
+          if (typeof window !== 'undefined') {
+            window.alert(message)
+          }
+        }}
         className="text-gray-400 hover:text-gray-600"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

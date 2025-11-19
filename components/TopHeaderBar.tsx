@@ -38,9 +38,15 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ current, total })
 const BoosterPlanButton = () => {
   const boosterPlanConfig = config.progress.boosterPlanButton
   const colorClass = boosterPlanConfig.color === 'green-800' ? 'bg-green-800 hover:bg-green-600' : 'bg-green-800 hover:bg-green-600'
+  const handleClick = () => {
+    const message = getMessage('functionalityNotAdded')
+    if (typeof window !== 'undefined') {
+      window.alert(message)
+    }
+  }
   return (
     <button 
-      onClick={() => alert(getMessage('functionalityNotAdded'))}
+      onClick={handleClick}
       className={`px-3 py-1 ${colorClass} text-white text-xs font-medium rounded-xl transition-colors`}
     >
       {boosterPlanConfig.label}
@@ -60,7 +66,12 @@ const UserProfile: React.FC<UserProfileProps> = ({ imageUrl, alt = "User profile
   return (
     <div className="flex items-center">
       <div 
-        onClick={() => alert(getMessage('functionalityNotAdded'))}
+        onClick={() => {
+          const message = getMessage('functionalityNotAdded')
+          if (typeof window !== 'undefined') {
+            window.alert(message)
+          }
+        }}
         className="w-8 h-8 rounded-full overflow-hidden border-2 border-gray-200 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center cursor-pointer hover:opacity-80 transition-opacity"
       >
         <img src={finalImageUrl} alt={alt} className="w-full h-full object-cover" />
@@ -75,7 +86,12 @@ const FindCompaniesButton = () => {
   const iconColorClass = buttonConfig.color === 'green-800' ? 'text-green-800' : 'text-green-800'
   return (
     <button 
-      onClick={() => alert(getMessage('functionalityNotAdded'))}
+      onClick={() => {
+        const message = getMessage('functionalityNotAdded')
+        if (typeof window !== 'undefined') {
+          window.alert(message)
+        }
+      }}
       className="flex items-center gap-2 px-2 py-1.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
     >
       <BiSolidSchool className={iconColorClass} size={16} />
@@ -106,7 +122,12 @@ const NewGridButton = () => {
   const buttonConfig = getButtonConfig('newGrid')
   return (
     <button 
-      onClick={() => alert(getMessage('functionalityNotAdded'))}
+      onClick={() => {
+        const message = getMessage('functionalityNotAdded')
+        if (typeof window !== 'undefined') {
+          window.alert(message)
+        }
+      }}
       className="flex items-center gap-2 px-2 py-1.5 text-sm font-semibold text-white bg-black/90 rounded-md hover:bg-black/60 transition-colors"
     >
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-white">

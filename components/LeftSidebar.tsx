@@ -10,7 +10,6 @@ import { PiBookOpenLight } from "react-icons/pi"
 import { RiExpandUpDownLine } from "react-icons/ri"
 import { 
   getSidebarConfig, 
-  getModalConfig, 
   getMessage,
   config 
 } from '@/config/config'
@@ -39,8 +38,8 @@ const SettingsIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
 // Internal Components
 const SidebarLogo = () => (
   <div className="flex items-center border-b border-gray-200 pb-3">
-    <div className="px-4 pt-2">
-      <img src={config.app.logo} alt={config.app.name} className="h-9 w-auto" />
+    <div className="px-4 pt-1.5">
+      <img src={config.app.logo} alt={config.app.name} className="h-10 w-auto" />
     </div>
   </div>
 )
@@ -65,7 +64,12 @@ const GTMSpacesSelector = () => {
   const gtmSpacesConfig = config.sidebar.gtmSpaces
   return (
     <div 
-      onClick={() => alert(getMessage('functionalityNotAdded'))}
+      onClick={() => {
+        const message = getMessage('functionalityNotAdded')
+        if (typeof window !== 'undefined') {
+          window.alert(message)
+        }
+      }}
       className="flex items-center gap-2 px-4 rounded-md hover:bg-gray-50 cursor-pointer transition-colors"
     >
       <div className="flex items-center -space-x-5">
@@ -154,55 +158,6 @@ const NavigationItem: React.FC<NavigationItemProps> = ({ icon, label, isActive, 
   )
 }
 
-interface ModalProps {
-  isOpen: boolean
-  onClose: () => void
-  tabName: string
-  onCloseButtonClick?: () => void
-}
-
-const Modal: React.FC<ModalProps> = ({ isOpen, onClose, tabName, onCloseButtonClick }) => {
-  const modalConfig = config.modals.navigation
-  
-  if (!isOpen) return null
-
-  return (
-    <div 
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
-      onClick={onClose}
-    >
-      <div 
-        className="bg-white rounded-lg p-6 max-w-md w-full mx-4 shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-gray-900">{modalConfig.title}</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-        <p className="text-gray-700 text-lg">
-          {modalConfig.message.replace('{tabName}', tabName)}
-        </p>
-        <div className="mt-6 flex justify-end">
-          <button
-            onClick={onCloseButtonClick || onClose}
-            className="px-4 py-2 bg-primary-blue text-white rounded-md hover:bg-blue-700 transition-colors"
-          >
-            {modalConfig.closeButton}
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 const NavigationCategories = () => {
   const sidebarConfig = getSidebarConfig()
   const defaultActiveTab = sidebarConfig.navigation.categories
@@ -210,56 +165,40 @@ const NavigationCategories = () => {
     .find(item => item.defaultActive)?.label || sidebarConfig.navigation.categories[0].items[0].label
   
   const [activeTab, setActiveTab] = React.useState<string>(defaultActiveTab)
-  const [isModalOpen, setIsModalOpen] = React.useState(false)
-  const [modalTabName, setModalTabName] = React.useState<string>('')
 
   const handleItemClick = (label: string) => {
-    // If clicking on the already active tab, don't show modal
+    // If clicking on the already active tab, don't show alert
     if (activeTab === label) {
       return
     }
     setActiveTab(label)
-    setModalTabName(label)
-    setIsModalOpen(true)
-  }
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false)
-  }
-
-  const handleCloseAndNavigateToDashboard = () => {
-    setActiveTab(defaultActiveTab)
-    setIsModalOpen(false)
+    const message = getMessage('functionalityNotAdded')
+    // Use window.alert to ensure it works
+    if (typeof window !== 'undefined') {
+      window.alert(message)
+    }
   }
 
   return (
-    <>
-      <div className="px-2 py-1">
-        {sidebarConfig.navigation.categories.map((category, catIndex) => (
-          <div key={catIndex}>
-            <CategoryHeader label={category.label} />
-            <div className={catIndex > 0 ? "mt-1" : ""}>
-              {category.items.map((item) => (
-                <NavigationItem 
-                  key={item.id}
-                  icon={item.id as 'dashboard' | 'playbooks' | 'integrations' | 'documentation' | 'settings'}
-                  label={item.label}
-                  isActive={activeTab === item.label}
-                  showArrow={activeTab === item.label}
-                  onClick={() => handleItemClick(item.label)}
-                />
-              ))}
-            </div>
+    <div className="px-2 py-1">
+      {sidebarConfig.navigation.categories.map((category, catIndex) => (
+        <div key={catIndex}>
+          <CategoryHeader label={category.label} />
+          <div className={catIndex > 0 ? "mt-1" : ""}>
+            {category.items.map((item) => (
+              <NavigationItem 
+                key={item.id}
+                icon={item.id as 'dashboard' | 'playbooks' | 'integrations' | 'documentation' | 'settings'}
+                label={item.label}
+                isActive={activeTab === item.label}
+                showArrow={activeTab === item.label}
+                onClick={() => handleItemClick(item.label)}
+              />
+            ))}
           </div>
-        ))}
-      </div>
-      <Modal 
-        isOpen={isModalOpen} 
-        onClose={handleCloseModal} 
-        tabName={modalTabName}
-        onCloseButtonClick={handleCloseAndNavigateToDashboard}
-      />
-    </>
+        </div>
+      ))}
+    </div>
   )
 }
 
@@ -268,7 +207,12 @@ const SidebarBottomSection = () => {
   return (
     <div className="px-2 py-2 border-t border-gray-200">
       <div 
-        onClick={() => alert(getMessage('functionalityNotAdded'))}
+        onClick={() => {
+        const message = getMessage('functionalityNotAdded')
+        if (typeof window !== 'undefined') {
+          window.alert(message)
+        }
+      }}
         className="flex items-start gap-2 px-2 py-2 bg-gray-200/50 rounded-md hover:bg-gray-300 cursor-pointer transition-colors"
       >
         {/* Text elements on the left in column */}
