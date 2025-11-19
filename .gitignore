@@ -26,9 +26,16 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
 
 # vercel
 .vercel
+
+# exclude other markdown files except README.md and PROJECT_REPORT.md
+PROJECT_REPORT_CONCISE.md
+PROJECT_REPORT_FOR_GOOGLE_DOCS.txt
+GITHUB_SETUP.md
+DEPLOYMENT.md
 
 # typescript
 *.tsbuildinfo
